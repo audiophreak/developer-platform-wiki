@@ -2,7 +2,8 @@
 """Fail if a `devkit` command shown in the manual does not exist in the documented devkit release, or uses an option
 that command does not accept.
 
-The command line below is devkit 0.8.x (`devkit COMMAND --help`; identical in 0.8.0 and 0.8.1). The same rule set is
+The command line below is devkit 0.8.x (`devkit COMMAND --help`; identical in 0.8.0 and 0.8.1) plus `new --workspace`
+(devkit 0.9.0, additive; pages that show it say so). The same rule set is
 used by native-ios-template's `tests/test_docs_commands.py`; it is repeated here because this repository's CI cannot
 read the template. Update it together with a devkit release that changes the command line.
 
@@ -22,7 +23,7 @@ GLOBAL = {"--help", "-h", "--version"}
 OPTIONS: dict[str, set[str]] = {
     "doctor": set(),
     "new": {"--description", "--output-dir", "--profile", "--set", "--template", "--template-ref", "--native-template",
-            "--native-template-ref", "--native-set", "--dry-run"},
+            "--native-template-ref", "--native-set", "--dry-run", "--workspace"},
     "upgrade": {"--to", "--set", "--profile", "--layer", "--dry-run"},
     "status": set(),
     "native add": {"--native-template", "--native-template-ref", "--native-set", "--dry-run"},
