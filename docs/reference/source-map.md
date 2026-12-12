@@ -6,14 +6,17 @@ This manual was written on 2026-11-19 from the released source and verified agai
 
 | Repository | Tag | Tag object | Commit | Verified by |
 |---|---|---|---|---|
-| developer-platform | **`v0.8.1`** (current) | `8a72aabe194864de03c44a9d8cad0cd0b6ebe058` | `fc464344099bb96b1a58a590c4460e4ead9b1b51` | GitHub API; documentation-only release, CI green on the PR and on `main` |
+| developer-platform | **`v0.9.0`** (current) | `31febae669fe8cab321f0a289560f6e525e0a4e0` | `8490d60be351a37de2be2fad8729a3fd0ee40c5c` | GitHub API; CI green on PR #13 and on `main`; post-tag integration gate 28 passed |
+| developer-platform | `v0.8.1` (documentation closeout) | `8a72aabe194864de03c44a9d8cad0cd0b6ebe058` | `fc464344099bb96b1a58a590c4460e4ead9b1b51` | GitHub API; documentation-only release, CI green on the PR and on `main` |
 | developer-platform | `v0.8.0` (original accepted release) | `13d9dd6b81954fcd4439f8147630449deb983f50` | `e185d6d2c4ac9edde5db7963458c8146e4c229d2` | GitHub API (`git/ref/tags` → `git/tags`), local clean checkout `HEAD` |
-| web-core-template | **`v0.7.1`** (current) | `547e81958cd5c63e5f58304d91a13bb00e25fa21` | `f704572c35147597a24c2b1eb9b99dae332ea05b` | GitHub API; documentation-only release, CI green on the PR and on `main` |
+| web-core-template | **`v0.7.2`** (current) | `764475265a139489812e9e64b0eda8a224cf92ac` | `835e24f2dc5c8fedbb0ba7e03baa5b36f13e5d68` | GitHub API; CI green on PR #14 and on `main` |
+| web-core-template | `v0.7.1` (documentation closeout) | `547e81958cd5c63e5f58304d91a13bb00e25fa21` | `f704572c35147597a24c2b1eb9b99dae332ea05b` | GitHub API; documentation-only release, CI green on the PR and on `main` |
 | web-core-template | `v0.7.0` (original accepted release) | `90e09368844de6c1f81f3d87547980bcbf442289` | `094e35b8b32d6186d609695f940afeb91a9b5990` | same |
-| native-ios-template | **`v0.1.1`** (current) | `8591c9cd48b829563c74b4cdccec1ce14082e2d5` | `f0f4a5a8ac58825e94a38068df1bdd413d2f1596` | same; native CI green on the PR and on `main` |
+| native-ios-template | **`v0.1.2`** (current) | `d01a7b0f9021e088c19f3c563dea4bc396e10b96` | `d9b6862c4c4cd6bd1c0cdba2cf88f2efc7b923ec` | GitHub API; CI (including Xcode) green on PR #4 and on `main` |
+| native-ios-template | `v0.1.1` (documentation closeout) | `8591c9cd48b829563c74b4cdccec1ce14082e2d5` | `f0f4a5a8ac58825e94a38068df1bdd413d2f1596` | same; native CI green on the PR and on `main` |
 | native-ios-template | `v0.1.0` (original accepted release, superseded) | `97a3a7ce531b93e01507a8d88da0f88de79d2372` | `cd346a01223f82e629649a71fc4d312e4e5c7746` | same; tag unchanged |
 
-All three repositories reported `visibility: private` and default branch `main`. The source repositories were inspected read-only; their working trees were clean before and after.
+At the closeout the three repositories were private; at the workspace release all three are public, with default branch `main`. The source repositories were inspected read-only; their working trees were clean before and after.
 
 ## Sources by section
 
@@ -49,7 +52,7 @@ Not re-run for this manual (taken from the 151-gate acceptance evidence instead)
 
 ## Known discrepancies in the source repositories
 
-The manual documents the **code's** behaviour. At the current baseline (devkit v0.8.1, web v0.7.1, native v0.1.1) **no known discrepancy between the repositories' documentation and their code remains open.** Earlier ones and the releases that fixed them:
+The manual documents the **code's** behaviour. At the current baseline (devkit v0.9.0, web v0.7.2, native v0.1.2) **no known discrepancy between the repositories' documentation and their code remains open.** Earlier ones and the releases that fixed them:
 
 ### Resolved in developer-platform v0.8.1 and web-core-template v0.7.1
 
@@ -81,15 +84,23 @@ These were listed here at the original baseline and are fixed in the current rel
 - Published acceptance of devkit v0.8.0 + web v0.7.0 + native v0.1.1: **177 / 177** ([details](../testing/release-gates.md#acceptance-of-the-native-v011-patch-177-177)).
 - No devkit or web-core-template change was needed or made.
 
+## Verification of the workspace release
+
+Current baseline: devkit **v0.9.0**, web **v0.7.2**, native **v0.1.2** (defined once in `baseline.toml`).
+
+- Tags via `git ls-remote`: `v0.9.0` → `8490d60…` (tag object `31febae…`), `v0.7.2` → `835e24f…` (tag object `7644752…`), `v0.1.2` → `d9b6862…` (tag object `d01a7b0…`); each merge tree equals the reviewed candidate tree; every earlier tag unchanged; all three repositories public.
+- Required CI passed on each release PR and on `main` (one run each, attempt 1). Local post-tag gate: `pytest -m integration` 28 passed against clones of the published tags, including the release-gate test; published-mode resolution `v0.7.2` / `v0.1.2`.
+- This manual: `scripts/check_baseline.py` checks every current-baseline reference against `baseline.toml`; `scripts/check_commands.py` checks devkit commands against devkit 0.9.x.
+
 ## Verification of the closeout baseline
 
-Current baseline: devkit **v0.8.1**, web **v0.7.1**, native **v0.1.1** (defined once in `baseline.toml`).
+Closeout baseline: devkit **v0.8.1**, web **v0.7.1**, native **v0.1.1**.
 
 - Tags via the GitHub API: `v0.8.1` → `fc46434…` (tag object `8a72aab…`), `v0.7.1` → `f704572…` (tag object `547e819…`), `v0.1.1` → `f0f4a5a…`; every earlier tag unchanged; all three repositories private; CI green on each release PR and on `main`.
 - developer-platform v0.8.1 vs v0.8.0: only `__version__` changes under `src/`; `devkit --help` for every subcommand and the serialized profile registry are byte-identical; no snapshot changed; `uv run pytest` 502 passed + the live gate (`-m integration`) 28 passed with both templates checked out at their released tags; `capture_contract.py --check` passes for web 0.7.0 and native 0.1.0, and neither template's `copier.yml` (nor web's `.nvmrc`) changed since those releases.
 - web-core-template v0.7.1 vs v0.7.0: only `README.md`, `CHANGELOG.md` and `docs/ci-evidence.md` change; `compare_release.py v0.7.0` reports all 42 valid configurations identical; `REQUIRE_DOCKER=1 uv run pytest` 919 passed; `refresh_locks.py --check --before=2026-11-04` reproduces all 11 lockfiles.
 - Published acceptance of the released combination: **192 / 192**, including byte identity of every acceptance project against web v0.7.0 ([release gates](../testing/release-gates.md#acceptance-of-the-documentation-closeout)).
-- This manual: `scripts/check_baseline.py` checks 48 current-baseline references against `baseline.toml`; `scripts/check_commands.py` checks every devkit command in code against devkit 0.8.x.
+- At that time this manual's `scripts/check_baseline.py` checked 48 current-baseline references; `scripts/check_commands.py` checked devkit commands against devkit 0.8.x.
 
 ## Facts that could not be documented conclusively
 

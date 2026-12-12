@@ -4,7 +4,7 @@
 
 ```bash
 cd ~/Developer/developer-platform
-uv run devkit --version          # devkit 0.8.1
+uv run devkit --version          # devkit 0.9.0
 uv run devkit COMMAND --help
 ```
 
@@ -112,8 +112,8 @@ uv run devkit status PROJECT
 ```
 
 ```text
-web     v0.7.1    up to date
-native  v0.1.1    up to date
+web     v0.7.2    up to date
+native  v0.1.2    up to date
 ```
 
 **Failure modes.** Exit 1 if the project has no answers file, or if the two installed releases do not belong together (`warning: native v0.1.1 works with web >=0.7.0,<0.8.0 …`). It reads remote tags, so it needs template access; an unreachable origin is shown as a note rather than an error.

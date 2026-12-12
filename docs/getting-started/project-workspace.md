@@ -1,8 +1,8 @@
 # Project workspaces and artifacts
 
 !!! note "Release status"
-    The managed layout (`devkit new --workspace`) and the workspace rules in generated `AGENTS.md` files arrive with
-    devkit 0.9.0, web-core-template 0.7.2 and native-ios-template 0.1.2. Projects created with earlier releases use the
+    The managed layout (`devkit new --workspace`) and the workspace rules in generated `AGENTS.md` files were introduced
+    in devkit 0.9.0, web-core-template 0.7.2 and native-ios-template 0.1.2. Projects created with earlier releases use the
     legacy layout described below and need no change. The authoritative standard is `docs/workspace-standard.md` in
     the developer-platform repository.
 

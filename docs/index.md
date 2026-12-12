@@ -2,23 +2,23 @@
 
 The owner, operator and developer manual for the **accepted Developer Platform baseline**: what each part does, why it exists, how the parts work together, and how to generate, build, test, upgrade, troubleshoot and recover applications with it.
 
-!!! success "Accepted baseline: 192 / 192 published acceptance gates passed"
+!!! success "Current baseline: the workspace release (devkit v0.9.0, web v0.7.2, native v0.1.2)"
 
     | Repository | Release | Commit |
     |---|---|---|
-    | `audiophreak/developer-platform` | `v0.8.1` | `fc464344099bb96b1a58a590c4460e4ead9b1b51` |
-    | `audiophreak/web-core-template` | `v0.7.1` | `f704572c35147597a24c2b1eb9b99dae332ea05b` |
-    | `audiophreak/native-ios-template` | `v0.1.1` | `f0f4a5a8ac58825e94a38068df1bdd413d2f1596` |
+    | `audiophreak/developer-platform` | `v0.9.0` | `8490d60be351a37de2be2fad8729a3fd0ee40c5c` |
+    | `audiophreak/web-core-template` | `v0.7.2` | `835e24f2dc5c8fedbb0ba7e03baa5b36f13e5d68` |
+    | `audiophreak/native-ios-template` | `v0.1.2` | `d9b6862c4c4cd6bd1c0cdba2cf88f2efc7b923ec` |
 
-    devkit v0.8.1 and web v0.7.1 are documentation-only releases over the original baseline (devkit v0.8.0, web v0.7.0, native v0.1.0, 151 / 151 gates), followed by the native v0.1.1 corrective patch (177 / 177); see the [release history](releases/history.md) and the archived [acceptance evidence](reference/acceptance-evidence.md). Every statement in this manual was checked against these tags. See [Accepted baseline](releases/index.md) and the [source verification map](reference/source-map.md).
+    The workspace release adds `devkit new --workspace` and the project workspace rules in generated `AGENTS.md` files; required CI passed on every release PR and on `main`, and the local post-tag integration gate passed (28 / 28). It follows the documentation closeout (devkit v0.8.1, web v0.7.1, native v0.1.1, 192 / 192 gates), the native v0.1.1 corrective patch (177 / 177) and the original baseline (devkit v0.8.0, web v0.7.0, native v0.1.0, 151 / 151); see the [release history](releases/history.md) and the archived [acceptance evidence](reference/acceptance-evidence.md). Every statement in this manual was checked against these tags. See [Accepted baseline](releases/index.md) and the [source verification map](reference/source-map.md).
 
 ## The platform in one picture
 
 ```mermaid
 flowchart LR
   you([You or an AI agent]) -->|devkit new / upgrade / status| devkit[developer-platform<br/>devkit CLI]
-  devkit -->|resolves a release tag,<br/>runs Copier| web[web-core-template<br/>v0.7.1]
-  devkit -->|second layer,<br/>native-ios profile| ios[native-ios-template<br/>v0.1.1]
+  devkit -->|resolves a release tag,<br/>runs Copier| web[web-core-template<br/>v0.7.2]
+  devkit -->|second layer,<br/>native-ios profile| ios[native-ios-template<br/>v0.1.2]
   web -->|renders everything except ios/| app[(Generated application<br/>repository)]
   ios -->|renders only ios/| app
   app --> next[Next.js app + REST API v1<br/>+ PostgreSQL + Better Auth]

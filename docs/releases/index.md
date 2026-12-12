@@ -1,16 +1,27 @@
 # Accepted baseline
 
-!!! success "Status: ACCEPTED — documentation closeout (devkit v0.8.1, web v0.7.1, native v0.1.1): 192 / 192 published acceptance gates passed, 0 failed"
+!!! success "Status: PUBLISHED — workspace release (devkit v0.9.0, web v0.7.2, native v0.1.2): every required CI check passed on each release PR and on main; local post-tag integration gate 28 / 28"
 
-| Repository | Release | Commit | Tagged (UTC) | Visibility at acceptance |
+| Repository | Release | Commit | Tagged (UTC) | Visibility at publication |
 |---|---|---|---|---|
-| `audiophreak/web-core-template` | **`v0.7.1`** | `f704572c35147597a24c2b1eb9b99dae332ea05b` | 2026-11-19 20:14 | private |
-| `audiophreak/native-ios-template` | **`v0.1.1`** | `f0f4a5a8ac58825e94a38068df1bdd413d2f1596` | 2026-11-19 18:06 | private |
-| `audiophreak/developer-platform` | **`v0.8.1`** | `fc464344099bb96b1a58a590c4460e4ead9b1b51` | 2026-11-19 20:17 | private |
+| `audiophreak/web-core-template` | **`v0.7.2`** | `835e24f2dc5c8fedbb0ba7e03baa5b36f13e5d68` | 2026-12-12 20:49 | public |
+| `audiophreak/native-ios-template` | **`v0.1.2`** | `d9b6862c4c4cd6bd1c0cdba2cf88f2efc7b923ec` | 2026-12-12 21:55 | public |
+| `audiophreak/developer-platform` | **`v0.9.0`** | `8490d60be351a37de2be2fad8729a3fd0ee40c5c` | 2026-12-12 22:26 | public |
 
 All three are annotated tags; the commits above are the tag targets, verified against GitHub (`git/ref/tags` → `git/tags` → `object.sha`) and against clean local checkouts whose `main` equals the tag.
 
-Compatibility is unchanged across every release since the original baseline: devkit 0.8.x supports web `>=0.1.0,<0.8.0` (0.7.x current) and native `>=0.1.0,<0.2.0` (0.1.x), and pairs native 0.1.x with web `>=0.7.0,<0.8.0`. The registry, the CLI and the contract snapshots of v0.8.1 are identical to v0.8.0.
+Compatibility is unchanged across every release since the original baseline: devkit 0.8.x and 0.9.x support web `>=0.1.0,<0.8.0` (0.7.x current) and native `>=0.1.0,<0.2.0` (0.1.x), and pair native 0.1.x with web `>=0.7.0,<0.8.0`. The registry ranges and the contract snapshots are unchanged since v0.8.0; v0.9.0 adds one opt-in CLI option (`devkit new --workspace`).
+
+## The workspace release (v0.9.0, v0.7.2, v0.1.2)
+
+Published 2026-12-12, in dependency order: web, native, then devkit after a local post-tag integration gate.
+
+| Release | Change | Evidence |
+|---|---|---|
+| web-core-template **v0.7.2** ([PR #14](https://github.com/audiophreak/web-core-template/pull/14), merge `835e24f`, tag object `7644752`) | generated `AGENTS.md` "Project workspace and artifacts" and README "Project workspace"; precedence line (project rules supplement global agent instructions) | only `AGENTS.md` and `README.md` differ from v0.7.1 (`compare_release.py`); CI green on the PR and on `main` |
+| native-ios-template **v0.1.2** ([PR #4](https://github.com/audiophreak/native-ios-template/pull/4), merge `d9b6862`, tag object `d01a7b0`) | generated `ios/AGENTS.md` workspace section and precedence line; `ios/README.md` "Build output and logs"; `e2e.mjs` log location `PROJECT_ARTIFACTS_DIR` (existence checked, location not restricted) | no Swift, Xcode project, dependency or contract change; CI (including Xcode) green on the PR and on `main` |
+| developer-platform **v0.9.0** ([PR #13](https://github.com/audiophreak/developer-platform/pull/13), merge `8490d60`, tag object `31febae`) | `devkit new --workspace` (managed layout, `OUTPUT_DIR/NAME/repo`); `docs/workspace-standard.md`, `docs/agent-instructions.md` | ranges and snapshots unchanged; CI green on the PR and on `main`; local `pytest -m integration` against clones of the published v0.7.2 and v0.1.2 tags: 28 passed, including the release-gate test; both tags' contracts equal the committed 0.7.0 and 0.1.0 snapshots |
+
 
 ## The documentation closeout (v0.8.1 and v0.7.1)
 
@@ -27,7 +38,8 @@ native-ios-template stays at **v0.1.1**. Published acceptance of the released co
 
 | Baseline | developer-platform | web-core-template | native-ios-template | Acceptance |
 |---|---|---|---|---|
-| **Current** (2026-11-19, closeout) | `v0.8.1` (`fc46434`) | `v0.7.1` (`f704572`) | **`v0.1.1`** (`f0f4a5a`) | **192 / 192** |
+| **Current** (2026-12-12, workspace release) | `v0.9.0` (`8490d60`) | `v0.7.2` (`835e24f`) | **`v0.1.2`** (`d9b6862`) | CI on each PR and `main`; post-tag gate 28 / 28 |
+| Documentation closeout (2026-11-19) | `v0.8.1` (`fc46434`) | `v0.7.1` (`f704572`) | `v0.1.1` (`f0f4a5a`) | 192 / 192 |
 | Native patch (2026-11-19) | `v0.8.0` | `v0.7.0` | `v0.1.1` (`f0f4a5a`, tag object `8591c9c`) | 177 / 177 |
 | Original accepted (2026-11-19) | `v0.8.0` | `v0.7.0` | `v0.1.0` (`cd346a0`, tag object `97a3a7c`) | 151 / 151 |
 

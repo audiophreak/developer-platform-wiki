@@ -2,8 +2,8 @@
 """Fail if a `devkit` command shown in the manual does not exist in the documented devkit release, or uses an option
 that command does not accept.
 
-The command line below is devkit 0.8.x (`devkit COMMAND --help`; identical in 0.8.0 and 0.8.1) plus `new --workspace`
-(devkit 0.9.0, additive; pages that show it say so). The same rule set is
+The command line below is devkit 0.9.x (`devkit COMMAND --help`): the 0.8.x command line (identical in 0.8.0 and
+0.8.1) plus `new --workspace` (added in 0.9.0; pages that show it say so). The same rule set is
 used by native-ios-template's `tests/test_docs_commands.py`; it is repeated here because this repository's CI cannot
 read the template. Update it together with a devkit release that changes the command line.
 
@@ -79,7 +79,7 @@ def main() -> int:
         print("Command syntax check FAILED:")
         print("\n".join(f"- {e}" for e in errors))
         return 1
-    print(f"OK: {checked} devkit commands in code are valid for devkit 0.8.x; self-test rejected 4 invalid commands.")
+    print(f"OK: {checked} devkit commands in code are valid for devkit 0.9.x; self-test rejected 4 invalid commands.")
     return 0
 
 
