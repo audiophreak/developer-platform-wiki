@@ -4,7 +4,7 @@
 
 ```bash
 cd ~/Developer/developer-platform
-uv run devkit --version          # devkit 0.8.1
+uv run devkit --version          # devkit 0.9.0
 uv run devkit COMMAND --help
 ```
 
@@ -32,7 +32,7 @@ Checks: platform; Python ≥ 3.12; Copier (project-local); Git ≥ 2.27 and iden
 uv run devkit new NAME [--description TEXT] [--output-dir DIR] [--profile web-core|full-stack|native-ios]
                        [--set NAME=VALUE ...] [--template PATH_OR_URL] [--template-ref REF]
                        [--native-template PATH_OR_URL] [--native-template-ref REF] [--native-set NAME=VALUE ...]
-                       [--dry-run]
+                       [--workspace] [--dry-run]
 ```
 
 | Option | Meaning |
@@ -46,6 +46,7 @@ uv run devkit new NAME [--description TEXT] [--output-dir DIR] [--profile web-co
 | `--template PATH` | **Development:** render a local checkout *as it is on disk*. Records a home-relative path; not for sharing. |
 | `--template URL` | Another origin with the same release rules. |
 | `--native-template`, `--native-template-ref`, `--native-set` | The native layer's equivalents (`native-ios` profile only; refused for others). |
+| `--workspace` | **devkit 0.9.0+.** Managed layout: create `OUTPUT_DIR/NAME` as a project workspace and generate the application into `OUTPUT_DIR/NAME/repo`, the only Git repository in it. Refuses an output directory inside a repository, a generated project or another workspace. Without it, the legacy layout. See [Project workspaces and artifacts](../getting-started/project-workspace.md). |
 | `--dry-run` | Resolve and preview with Copier's `pretend`; write nothing. |
 
 **Web options** (`--set`), with the first template release that has each:
@@ -82,6 +83,7 @@ uv run devkit new my-app --set zod=true --set rest_api=true --output-dir ..
 uv run devkit new shop --profile full-stack --set database=supabase --set forms=true --output-dir ..
 uv run devkit new notes --profile native-ios --set database=postgres --native-set bundle_identifier=com.acme.notes --output-dir ..
 uv run devkit new scratch --template ../web-core-template --output-dir /tmp   # template development
+uv run devkit new my-app --workspace --output-dir ~/Developer                    # devkit 0.9.0+: app in ~/Developer/my-app/repo
 ```
 
 **Failure modes.**
@@ -110,8 +112,8 @@ uv run devkit status PROJECT
 ```
 
 ```text
-web     v0.7.1    up to date
-native  v0.1.1    up to date
+web     v0.7.2    up to date
+native  v0.1.2    up to date
 ```
 
 **Failure modes.** Exit 1 if the project has no answers file, or if the two installed releases do not belong together (`warning: native v0.1.1 works with web >=0.7.0,<0.8.0 …`). It reads remote tags, so it needs template access; an unreachable origin is shown as a note rather than an error.

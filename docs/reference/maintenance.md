@@ -12,7 +12,7 @@ developer-platform-wiki/
 ├── scripts/check_links.py   # navigation targets, internal links + anchors, Mermaid block/placeholder parity
 ├── scripts/check_content.py # no secrets, credentials, personal data, machine paths or unfilled placeholders; SHAs from baseline.toml
 ├── scripts/check_baseline.py # every high-authority "current baseline" location agrees with baseline.toml
-├── scripts/check_commands.py # every devkit command in code exists in devkit 0.8.x with valid options
+├── scripts/check_commands.py # every devkit command in code exists in devkit 0.9.x with valid options
 ├── scripts/check_mermaid.mjs # every diagram renders in headless Chrome (expected counts from the Markdown)
 └── .github/workflows/docs.yml   # strict build + every check above on push and PR; no deployment
 ```

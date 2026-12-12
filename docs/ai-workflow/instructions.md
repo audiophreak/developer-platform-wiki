@@ -8,7 +8,11 @@
 | `CLAUDE.md` | beside every `AGENTS.md` | exactly `@AGENTS.md` (Claude Code imports the file, so one set of rules serves every agent) |
 | `AGENTS.md` (generated) | every generated project | rendered from `template/AGENTS.md.jinja`: the Next.js agent block, the working agreement, and feature-specific secure-coding rules |
 | `ios/AGENTS.md` (generated) | native-ios projects | the native layer's rules; the web `AGENTS.md` points to it and forbids editing `ios/` from web work |
+| "Project workspace and artifacts" | generated `AGENTS.md` and `ios/AGENTS.md` (web 0.7.2+, native 0.1.2+) | where each kind of file belongs in the managed and legacy layouts, script and log rules, the artifact lifecycle; see [Project workspaces and artifacts](../getting-started/project-workspace.md) |
 | `docs/NEXT_SESSION.md` | developer-platform | the handoff: where everything is, published vs proposed, test results, unresolved decisions, the release sequence, the next task |
+
+Every `AGENTS.md` supplements the developer's global agent instructions; where both apply, the stricter rule wins. See
+[Instruction hierarchy](instruction-hierarchy.md).
 
 ## The working agreement (common to all)
 

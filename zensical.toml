@@ -3,7 +3,7 @@ site_name = "Developer Platform Manual"
 site_description = "Owner, operator and developer manual for the accepted Developer Platform baseline"
 docs_dir = "docs"
 site_dir = "site"
-copyright = "MIT License. Baseline: developer-platform v0.8.1, web-core-template v0.7.1, native-ios-template v0.1.1."
+copyright = "MIT License. Baseline: developer-platform v0.9.0, web-core-template v0.7.2, native-ios-template v0.1.2."
 
 nav = [
   { "Home" = [
@@ -14,6 +14,8 @@ nav = [
     { "Overview and learning path" = "getting-started/index.md" },
     { "Prerequisites" = "getting-started/prerequisites.md" },
     { "Repositories and setup" = "getting-started/setup.md" },
+    { "Project workspaces and artifacts" = "getting-started/project-workspace.md" },
+    { "Workspace governance and workflow" = "getting-started/workspace-governance.md" },
     { "Your first web project" = "getting-started/first-web-project.md" },
     { "A full-stack project" = "getting-started/full-stack-project.md" },
     { "A native iOS project" = "getting-started/native-ios-project.md" },
@@ -88,6 +90,7 @@ nav = [
   { "AI Workflow" = [
     { "The workflow" = "ai-workflow/index.md" },
     { "AGENTS.md, CLAUDE.md and trust boundaries" = "ai-workflow/instructions.md" },
+    { "Instruction hierarchy" = "ai-workflow/instruction-hierarchy.md" },
     { "Sessions, prompts and review" = "ai-workflow/sessions.md" },
   ] },
   { "Releases" = [

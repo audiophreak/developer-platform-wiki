@@ -4,11 +4,11 @@ The owner, operator and developer manual for the accepted Developer Platform bas
 
 | Repository | Release | Commit |
 |---|---|---|
-| `audiophreak/developer-platform` | `v0.8.1` | `fc464344099bb96b1a58a590c4460e4ead9b1b51` |
-| `audiophreak/web-core-template` | `v0.7.1` | `f704572c35147597a24c2b1eb9b99dae332ea05b` |
-| `audiophreak/native-ios-template` | `v0.1.1` | `f0f4a5a8ac58825e94a38068df1bdd413d2f1596` |
+| `audiophreak/developer-platform` | `v0.9.0` | `8490d60be351a37de2be2fad8729a3fd0ee40c5c` |
+| `audiophreak/web-core-template` | `v0.7.2` | `835e24f2dc5c8fedbb0ba7e03baa5b36f13e5d68` |
+| `audiophreak/native-ios-template` | `v0.1.2` | `d9b6862c4c4cd6bd1c0cdba2cf88f2efc7b923ec` |
 
-Published acceptance of the current combination: **192 / 192 gates passed** (native v0.1.1 patch: 177 / 177; original baseline: 151 / 151). The evidence is archived in `docs/evidence/` (see `docs/reference/acceptance-evidence.md`).
+Current combination: the workspace release (devkit `v0.9.0`, web `v0.7.2`, native `v0.1.2`, 2026-12-12), published with every required CI check passing on each release PR and on `main` and a local post-tag integration gate (28 / 28). Earlier accepted baselines: 192 / 192 (closeout), 177 / 177 (native patch), 151 / 151 (original). The evidence is archived in `docs/evidence/` (see `docs/reference/acceptance-evidence.md`).
 
 Markdown source in `docs/`, built with [Zensical](https://zensical.org/) into a static site for local browsing. Dark theme by default; Mermaid diagrams.
 

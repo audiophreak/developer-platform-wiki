@@ -38,7 +38,7 @@ flowchart LR
 ## Provenance
 
 ```yaml title=".copier-answers.yml (native-ios profile)"
-_commit: v0.7.1
+_commit: v0.7.2
 _src_path: https://github.com/audiophreak/web-core-template.git
 app_description: A Next.js application
 app_name: nat-app
@@ -52,7 +52,7 @@ zod: true
 ```
 
 ```yaml title=".copier-answers.ios.yml"
-_commit: v0.1.1
+_commit: v0.1.2
 _src_path: https://github.com/audiophreak/native-ios-template.git
 app_display_name: Nat App
 app_name: nat-app

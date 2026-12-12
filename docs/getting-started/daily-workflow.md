@@ -23,6 +23,9 @@ flowchart TD
   pr --> merge[Review and merge]
 ```
 
+In the managed layout every command on this page runs inside the workspace's `repo/` directory; logs, reports and
+other non-versioned material go in the workspace siblings ([Project workspaces and artifacts](project-workspace.md)).
+
 ## The loop
 
 ```bash

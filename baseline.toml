@@ -10,17 +10,35 @@
 
 [current.platform]
 repository = "developer-platform"
+version = "v0.9.0"
+commit = "8490d60be351a37de2be2fad8729a3fd0ee40c5c"
+tag_object = "31febae669fe8cab321f0a289560f6e525e0a4e0"
+
+[current.web]
+repository = "web-core-template"
+version = "v0.7.2"
+commit = "835e24f2dc5c8fedbb0ba7e03baa5b36f13e5d68"
+tag_object = "764475265a139489812e9e64b0eda8a224cf92ac"
+
+[current.native]
+repository = "native-ios-template"
+version = "v0.1.2"
+commit = "d9b6862c4c4cd6bd1c0cdba2cf88f2efc7b923ec"
+tag_object = "d01a7b0f9021e088c19f3c563dea4bc396e10b96"
+
+[[history]]
+repository = "developer-platform"
 version = "v0.8.1"
 commit = "fc464344099bb96b1a58a590c4460e4ead9b1b51"
 tag_object = "8a72aabe194864de03c44a9d8cad0cd0b6ebe058"
 
-[current.web]
+[[history]]
 repository = "web-core-template"
 version = "v0.7.1"
 commit = "f704572c35147597a24c2b1eb9b99dae332ea05b"
 tag_object = "547e81958cd5c63e5f58304d91a13bb00e25fa21"
 
-[current.native]
+[[history]]
 repository = "native-ios-template"
 version = "v0.1.1"
 commit = "f0f4a5a8ac58825e94a38068df1bdd413d2f1596"
