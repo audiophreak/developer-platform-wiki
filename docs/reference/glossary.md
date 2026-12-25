@@ -1,5 +1,8 @@
 # Glossary
 
+agent entry point
+:   The file an agent loads by itself (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`). It imports the global master or is generated from it, and holds no policy of its own. See [Instruction hierarchy](../ai-workflow/instruction-hierarchy.md).
+
 answers file
 :   The YAML file Copier writes into a project recording the template origin (`_src_path`), the release rendered (`_commit`) and every answer. `.copier-answers.yml` for the web layer, `.copier-answers.ios.yml` for the native layer. Commit it; never edit it.
 
@@ -18,8 +21,14 @@ contract (API)
 `.devkit-partial`
 :   The hidden staging directory `.NAME.devkit-partial` used by two-layer generation; left in place on failure for inspection.
 
+drift
+:   A difference between a generated instruction copy and its master that nobody made on purpose. Read it before regenerating the copy ([Verifying governance](../ai-workflow/governance-verification.md)).
+
 fixed option
 :   An option a profile defines (for example `auth=true` in `full-stack`). May be repeated, never contradicted.
+
+global master
+:   The one file outside every repository and every agent's own directory where a person's or organization's agent policy is written. Agents import it or read a generated copy.
 
 layer
 :   One Copier template applied to a project directory with its own answers file. Native projects have a web layer and a native layer.
@@ -36,6 +45,9 @@ lock matrix
 `NATIVE_REQUIRES_WEB`
 :   The registry table of which web releases each native release works with (native 0.1.x ↔ web `>=0.7.0,<0.8.0`).
 
+interactive owner walkthrough
+:   The form of every owner review: a local page the reviewer operates, with comparisons, selectable states and one decision checklist that can be copied back ([specification](../ai-workflow/interactive-walkthroughs.md)).
+
 owner scope
 :   The handle `withPrincipal` gives a repository: a transaction in which `app.user_id` is set for exactly one user.
 
@@ -44,6 +56,9 @@ principal
 
 problem details
 :   RFC 9457 error documents (`application/problem+json`) with a stable `code`.
+
+pinned (artifact)
+:   Kept regardless of age or count because a release, a rollback, a recovery or an open question needs it ([Artifact lifecycle](../getting-started/artifact-lifecycle.md)).
 
 profile
 :   A named composition of a template (and optionally a native layer) with fixed and required options: `web-core`, `full-stack`, `native-ios`.

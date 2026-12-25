@@ -41,7 +41,7 @@ npm run openapi:generate      # writes, then verifies
 
 **Forward compatibility.** Response objects allow unlisted fields; the problem `code` is an open string with known values in `examples`. A generated client must not fail on a field or code added within v1. Requests stay strict.
 
-**Boundary.** Better Auth's endpoints (`/api/auth/*`) are the library's documented behaviour and are **not** in the contract, so it does not drift with the library. Better Auth's early-stage OpenAPI plugin is not used. A native client calls those endpoints through a small, separately tested adapter (`AuthService` in the iOS app).
+**Boundary.** Better Auth's endpoints (`/api/auth/*`) are the library's documented behavior and are **not** in the contract, so it does not drift with the library. Better Auth's early-stage OpenAPI plugin is not used. A native client calls those endpoints through a small, separately tested adapter (`AuthService` in the iOS app).
 
 ## Workflow when the API changes
 

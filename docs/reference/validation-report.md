@@ -82,7 +82,7 @@ Additional diagrams: the tools interoperation map, the command workflow map, fea
 | Release tags and commits | GitHub API: tag ref → annotated tag object → commit, for all three; local checkouts clean at those commits |
 | Repository visibility | all three `private` |
 | `devkit` commands and flags | `--help` captured from v0.8.0; every devkit flag in the manual found in it |
-| `devkit` behaviour | live runs against the published templates (see the [source map](source-map.md#live-verification-performed)) |
+| `devkit` behavior | live runs against the published templates (see the [source map](source-map.md#live-verification-performed)) |
 | Copier flags | `copier copy/update --help` (9.19.1); every Copier flag in the manual found in it |
 | npm scripts | every `npm run …` in the manual exists in a freshly generated native-ios project's `package.json` |
 | iOS scripts | every `ios/scripts/…` in the manual exists in a freshly generated project |

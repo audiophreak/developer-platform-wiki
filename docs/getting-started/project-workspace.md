@@ -15,11 +15,11 @@ A project keeps everything it produces in one place, and keeps what must never b
 ├── repo/                   the Git repository: source, tests, docs, version-controlled configuration templates
 ├── private/                private source data, non-versioned project configuration
 ├── state/                  persistent operational state: installed controllers, release manifests
-├── artifacts/              logs, reports, CI evidence, release packages, diagnostics, AI-generated output
+├── artifacts/              logs, reports, CI evidence, release packages, diagnostics
 └── cache/                  regenerable build output and disposable files
 ```
 
-- Only `repo/` is a Git repository. The siblings are never committed and never initialised as repositories.
+- Only `repo/` is a Git repository. The siblings are never committed and never initialized as repositories.
 - A new workspace contains only `repo/`. Create a sibling when the project first needs it, not before.
 - `~/Developer` is an example. Any directory works, including one on an external volume, and paths may contain spaces.
 - Every template layer lives in `repo/`: the web application, `ios/`, and both Copier answers files.
@@ -76,7 +76,7 @@ agents to ask before creating anything outside the repository and never to move 
 - Point log-producing scripts at the workspace: `PROJECT_ARTIFACTS_DIR=../artifacts node ios/scripts/e2e.mjs` writes a
   timestamped log directory into `artifacts/` (create `artifacts/` first) and prints its path. The script checks only
   that the directory exists, not where it is: pointing it at the workspace's `artifacts/` is your responsibility.
-- Save reports you want to keep, and AI-generated output worth keeping, in `artifacts/`; keep private inputs in `private/`.
+- Save the project's reports in `artifacts/`, and AI-generated output in the folder the owner chose for the assignment (without one, `artifacts/`); keep private inputs in `private/`.
 - Commit only what belongs in Git. `git status` in `repo/` never shows workspace material.
 
 ## Artifact classification and lifecycle
@@ -87,8 +87,11 @@ agents to ask before creating anything outside the repository and never to move 
 | Persistent operational state | `state/` | Preserve, protect, include in recovery planning |
 | Release and rollback evidence | `artifacts/` | Retain according to the project's release policy |
 | Routine logs and CI reports | `artifacts/` | Configurable retention; safe cleanup after review |
-| AI-generated reports and transfer copies | `artifacts/` | Consolidate useful output into the project; avoid redundant copies |
+| AI-generated reports and transfer copies | a folder per assignment that the owner chooses; without one, `artifacts/` | What becomes part of the project goes into it; avoid redundant copies |
 | Caches and temporary files | `cache/`, ignored build output in `repo/`, the system temporary directory | Regenerable; safely removable |
+
+How to decide the lifetime of a new kind of artifact, how many releases to keep, and how to measure a cleanup is on
+[Artifact lifecycle and storage](artifact-lifecycle.md).
 
 ## Backup and recovery responsibilities
 

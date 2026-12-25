@@ -94,7 +94,7 @@ open ios/App.xcodeproj              # choose an iPhone simulator, Run, then "Cre
 ## 6. The real end-to-end scenario
 
 ```bash
-node ios/scripts/e2e.mjs            # add --down to stop the database afterwards (volume kept)
+node ios/scripts/e2e.mjs            # add --down to stop the database afterward (volume kept)
 ```
 
 It builds and starts the web app (`next start`) on a free loopback port with open sign-up, creates two throwaway accounts with random passwords, and runs `ios/AppTests/EndToEndTests.swift` on the simulator in two phases:

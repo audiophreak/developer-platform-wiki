@@ -68,7 +68,7 @@ If the contract changed, `sh ios/scripts/sync-contract.sh`, fix and test the app
 - requires **`native_client: true`**; if off, it stops and tells you to run `devkit upgrade PROJECT --set native_client=true`, review and commit, then retry (it does not switch it on for you);
 - refuses if `ios/` or `.copier-answers.ios.yml` already exists;
 - checks the release pair;
-- writes only `ios/` and `.copier-answers.ios.yml`; `git status` afterwards shows exactly those two as new.
+- writes only `ios/` and `.copier-answers.ios.yml`; `git status` afterward shows exactly those two as new.
 
 ## Raw Copier on a two-layer project
 

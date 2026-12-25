@@ -11,7 +11,7 @@ credential, personal data or an unsafe instruction in the manual. Do not open a 
 Vulnerabilities in the platform itself belong to the repository concerned (`developer-platform`,
 `web-core-template` or `native-ios-template`), each of which has its own `SECURITY.md`.
 
-This is an independently maintained project: expect an acknowledgement within about a week.
+This is an independently maintained project: expect an acknowledgment within about a week.
 
 ## Safeguards
 

@@ -47,7 +47,7 @@ native-ios-template stays at **v0.1.1**. Published acceptance of the released co
 
 ## The native v0.1.1 corrective patch
 
-Two defects in `v0.1.0`, found while writing this manual, fixed without any change to the contract, the generated client, Swift sources, the Xcode project, configuration, dependencies, authentication or app behaviour ([PR #2](https://github.com/audiophreak/native-ios-template/pull/2), merge commit `f0f4a5a`):
+Two defects in `v0.1.0`, found while writing this manual, fixed without any change to the contract, the generated client, Swift sources, the Xcode project, configuration, dependencies, authentication or app behavior ([PR #2](https://github.com/audiophreak/native-ios-template/pull/2), merge commit `f0f4a5a`):
 
 | Defect in v0.1.0 | Correction in v0.1.1 |
 |---|---|
@@ -81,7 +81,7 @@ Only `ios/README.md` and `ios/scripts/check-release-config.sh` change in generat
 
 ## Acceptance
 
-The current combination passed a **192-gate** fail-closed audit: the 177 gates below at the new versions plus 15 byte-identity gates (each acceptance project generated at web v0.7.1 equals the same project generated at web v0.7.0, apart from `_commit`). Before it, native v0.1.1 passed a **177-gate** audit: every gate of the original 151-gate audit with native expectations moved to v0.1.1, plus the patch's gates (no Git-visible file after the Release check, `devkit status` and a native upgrade dry run not refused afterwards, the README's command) and a real v0.1.0 → v0.1.1 upgrade of an existing project. The original audit cloned the platform at `v0.8.0`, generated five projects from GitHub (one `web-core`, two `full-stack`, two `native-ios`, one per database provider), and passed every gate: provenance, refusals, `npm run check`, audits, real databases, the native layer's checks, the real end-to-end scenario on the simulator for both providers, provider parity, and proof that the source repositories were not modified. Details: [Release gates and acceptance](../testing/release-gates.md).
+The current combination passed a **192-gate** fail-closed audit: the 177 gates below at the new versions plus 15 byte-identity gates (each acceptance project generated at web v0.7.1 equals the same project generated at web v0.7.0, apart from `_commit`). Before it, native v0.1.1 passed a **177-gate** audit: every gate of the original 151-gate audit with native expectations moved to v0.1.1, plus the patch's gates (no Git-visible file after the Release check, `devkit status` and a native upgrade dry run not refused afterward, the README's command) and a real v0.1.0 → v0.1.1 upgrade of an existing project. The original audit cloned the platform at `v0.8.0`, generated five projects from GitHub (one `web-core`, two `full-stack`, two `native-ios`, one per database provider), and passed every gate: provenance, refusals, `npm run check`, audits, real databases, the native layer's checks, the real end-to-end scenario on the simulator for both providers, provider parity, and proof that the source repositories were not modified. Details: [Release gates and acceptance](../testing/release-gates.md).
 
 ## Known limitations of the baseline
 

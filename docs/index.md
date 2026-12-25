@@ -36,7 +36,8 @@ Three repositories with independent version lines produce one application reposi
 - **Need a command?** Use the [Command Reference](commands/index.md), organized by task.
 - **Want to understand the design?** Read [Platform Architecture](architecture/index.md), then [Web Application](web/index.md) and [Native iOS](ios/index.md).
 - **Something broke?** Go to [Troubleshooting](troubleshooting/index.md) or [Recovery procedures](upgrade/recovery.md).
-- **Working with Claude Code?** Read [AI-Assisted Development](ai-workflow/index.md).
+- **Working with an AI coding agent?** Read [AI-Assisted Development](ai-workflow/index.md), then [Instruction hierarchy](ai-workflow/instruction-hierarchy.md).
+- **Bringing an existing repository in line?** Follow [Adopting governance](ai-workflow/adopting-governance.md).
 - **Upgrading a project?** Read [Upgrade and Recovery](upgrade/index.md) first.
 
 </div>

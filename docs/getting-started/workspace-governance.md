@@ -13,7 +13,7 @@ tells you what you can rely on and what you still have to check.
 | Level | Meaning | Examples |
 |---|---|---|
 | **Enforced** | A program refuses, or a test fails, without anyone having to remember the rule | `devkit new` refusals; Git ignore rules; `devkit upgrade` and `native add` refusing a dirty tree; template tests; the cleanup validator |
-| **Inherited instruction** | Written into every generated `AGENTS.md` / `CLAUDE.md` / README; its *presence* is enforced by template tests, its *observance* is behavioural | where logs and reports go; ask before creating directories outside the repository; no unattended deletion |
+| **Inherited instruction** | Written into every generated `AGENTS.md` / `CLAUDE.md` / README; its *presence* is enforced by template tests, its *observance* is behavioral | where logs and reports go; ask before creating directories outside the repository; no unattended deletion |
 | **Owner review** | A decision only the owner makes; nothing automates it | projects root; artifact destinations given to scripts; exceptions; migrations; backups; retention; approving cleanups; upload safety of reports |
 
 ### What is enforced, and by what
@@ -52,7 +52,7 @@ flowchart TD
 ```
 
 1. **Create** the application in managed mode: `uv run devkit new my-app --workspace --output-dir ~/Developer`
-   (preview with `--dry-run`). Initialise Git in `~/Developer/my-app/repo`.
+   (preview with `--dry-run`). Initialize Git in `~/Developer/my-app/repo`.
 2. **Confirm the boundary.** `git -C ~/Developer/my-app/repo rev-parse --show-toplevel` names `repo/`; the workspace
    itself is not in any repository. `AGENTS.md` has a "Project workspace and artifacts" section and `CLAUDE.md` is
    `@AGENTS.md`.
@@ -62,6 +62,9 @@ flowchart TD
 5. **Add or upgrade layers** with the repository path: `devkit upgrade ~/Developer/my-app/repo …`,
    `devkit native add ~/Developer/my-app/repo`. The workspace and its siblings are never moved or changed.
 6. **Clean up deliberately**: remove only `cache/` content or reviewed logs past retention, by named path.
+
+7. **Decide lifetimes early.** When a script starts to produce something new, record who owns it, how long it is kept and what
+   is pinned: [Artifact lifecycle and storage](artifact-lifecycle.md).
 
 ## How new applications inherit the standard
 
@@ -81,6 +84,9 @@ flowchart TD
 - Moving a legacy project into a workspace is an owner-authorized migration, done by hand (see
   [Existing project compatibility](project-workspace.md#existing-project-compatibility)).
 
+- A repository that the templates did not make adopts the same rules by hand:
+  [Adopting governance in a repository](../ai-workflow/adopting-governance.md).
+
 ## How exceptions are authorized
 
 1. **Identify** the exception before implementation: what is stored where, why the standard does not fit, and for how long.
@@ -98,5 +104,5 @@ The platform's own validation shows these controls working: developer-platform's
 symlinks, failure handling, upgrades on `repo/`), the templates' `tests/test_workspace_rules.py`, and an end-to-end
 run on a disposable reference application that generates it in managed mode, checks the Git boundary and inherited
 instructions, places representative private data, state, logs, evidence and regenerable output, provokes each
-refusal, adds the native layer and upgrades an older application. Each check in such a run is labelled enforced,
+refusal, adds the native layer and upgrades an older application. Each check in such a run is labeled enforced,
 inherited instruction or owner review.

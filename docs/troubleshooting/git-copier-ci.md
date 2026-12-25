@@ -36,7 +36,7 @@ git diff
 
 **Recovery.** Move the stray log out of the project (`mv ios/.derived-data-release.log "$(mktemp -d)/"`), confirm `git status --porcelain` is empty, then upgrade the native layer to v0.1.1 ([procedure](../upgrade/layers.md#upgrading-a-v010-native-layer-to-v011)). Do not add the file to `.gitignore` by hand; the upgrade removes the cause.
 
-**Evidence.** *Repository source* (native v0.1.1 `CHANGELOG.md`, `check-release-config.sh`, and the regression tests `tests/test_xcode.py`); *acceptance runs*: the v0.1.1 audit reproduced the defect on a v0.1.0 project (devkit upgrade refused, exit 1), upgraded it, and showed the tree stays clean afterwards.
+**Evidence.** *Repository source* (native v0.1.1 `CHANGELOG.md`, `check-release-config.sh`, and the regression tests `tests/test_xcode.py`); *acceptance runs*: the v0.1.1 audit reproduced the defect on a v0.1.0 project (devkit upgrade refused, exit 1), upgraded it, and showed the tree stays clean afterward.
 
 ## Upgrade refused: provenance
 
@@ -66,7 +66,7 @@ The platform bans `git reset --hard`, `git clean`, forced pushes and recursive d
 
 | Symptom | Likely cause | Diagnose / fix |
 |---|---|---|
-| fails on Python 3.12 only | a newer-Python feature or stdlib behaviour | reproduce with `uv run --python 3.12 pytest`; fix forward |
+| fails on Python 3.12 only | a newer-Python feature or stdlib behavior | reproduce with `uv run --python 3.12 pytest`; fix forward |
 | `The lockfile … needs to be updated` | `uv.lock` stale vs `pyproject.toml` | `uv lock` (with approval), commit |
 | web template `database` job fails, `test` passes | Docker-only regression (`REQUIRE_DOCKER=1` makes missing Docker a failure) | `uv run pytest -m db` locally with Docker running |
 | upgrade/byte-identity tests fail in CI only | shallow history (no tags) | the workflow uses `fetch-depth: 0`; keep it |

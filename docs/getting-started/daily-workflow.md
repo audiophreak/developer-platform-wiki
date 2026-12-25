@@ -6,7 +6,7 @@ The generated `AGENTS.md` is the working agreement for every project, for people
 flowchart TD
   start([Start a change]) --> branch[git switch -c feat/short-name]
   branch --> plan[Plan: agree the approach<br/>before anything non-trivial]
-  plan --> edit[Small, focused edit<br/>+ tests for behaviour changes]
+  plan --> edit[Small, focused edit<br/>+ tests for behavior changes]
   edit --> gate{npm run check}
   gate -- fails --> edit
   gate -- passes --> db{Touches data or auth?}
@@ -43,7 +43,7 @@ Rules from the generated `AGENTS.md` that matter daily:
 - Work on a branch, never directly on `main`.
 - Do not add, upgrade or remove dependencies without approval; pin exact versions.
 - Work is not done until `npm run check` exits 0. Report actual results, including failures.
-- Add or update tests alongside behaviour changes.
+- Add or update tests alongside behavior changes.
 
 ## When you change…
 

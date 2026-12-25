@@ -27,7 +27,8 @@ The later releases were built as numbered work packages (the handoff and the acc
 4. **Required gates** with exact commands and what "pass" means (counts, no skips).
 5. **Publication rules**: what may be committed, pushed or tagged, and in which order (template first).
 6. **Stop conditions**: when to stop and ask (architecture, dependencies, anything destructive, an ambiguous requirement).
-7. **The report expected**: actual results, SHAs, failures, open questions.
+7. **The owner review**: one [interactive walkthrough](interactive-walkthroughs.md) with a decision checklist that can be copied back.
+8. **The report expected**: actual results, SHAs, failures, open questions.
 
 Avoid prompts that describe a desired implementation in detail while leaving the gates vague; the gates are what make an agent's work checkable.
 
@@ -36,14 +37,16 @@ Avoid prompts that describe a desired implementation in detail while leaving the
 The agent that implemented a change is the worst judge of it. The practice on this platform:
 
 - **Implementation session**: plans, implements on a branch, runs the gates, reports actual output.
-- **Independent review**: a separate session (or reviewer) reads the diff against the stated objective, re-runs the gates itself, and looks for what the implementer had reason not to see: weakened tests, swallowed errors, scope creep, undocumented behaviour changes, secrets in output.
+- **Independent review**: a separate session (or reviewer) reads the diff against the stated objective, re-runs the gates itself, and looks for what the implementer had reason not to see: weakened tests, swallowed errors, scope creep, undocumented behavior changes, secrets in output.
 - **Acceptance**: a fail-closed audit against the **published** tags, generating fresh projects from GitHub, asserting exit codes and parsed counts, and proving unauthorized repositories were untouched. The 151-gate audit is the model ([Release gates](../testing/release-gates.md)).
+
+- **Owner review**: the owner operates the result in an [interactive walkthrough](interactive-walkthroughs.md) and copies the decisions back. It replaces screenshots and summaries, not the independent review.
 
 A finding goes back to implementation; nothing is "accepted with a note".
 
 ## Regression testing
 
-- Every behaviour change carries a test; tests are never weakened to pass (`ios/AGENTS.md` says so explicitly).
+- Every behavior change carries a test; tests are never weakened to pass (`ios/AGENTS.md` says so explicitly).
 - Incidents become tests: the destructive-command lint (with the incident command as a negative control), the strict-boolean tests (`zod=banana`), the numeric `_commit` Prettier test, the stale-volume preflight gate.
 - Byte identity (`compare_release.py`) proves a feature-off release did not regress existing projects.
 - Upgrade tests start from the **real published tags**, so a regression in the upgrade path is caught against what users actually have.

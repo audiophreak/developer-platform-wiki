@@ -60,7 +60,7 @@ Only plain `vMAJOR.MINOR.PATCH` tags count. Branches and untagged commits are ne
 | Never overwrite: any existing path at the destination is refused; destinations inside a checkout are refused | `generate.resolve_destination`, `_ensure_outside` |
 | Never pick an architecture | `apply_profile_options` (`required=("database",)`) |
 | Never switch a feature on for you | rules live in the template's validators; `native add` refuses when `native_client` is off |
-| Defence in depth: verify each requested option was recorded | `verify_options_recorded` |
+| Defense in depth: verify each requested option was recorded | `verify_options_recorded` |
 | Never guess in a two-layer project | `_resolve_layer` refuses `--layer auto` there |
 | Never mix with uncommitted work | `_clean_repository` (`git status --porcelain -uall` must be empty) |
 | Never handle credentials | `gitutil.git` (`GIT_TERMINAL_PROMPT=0`), `redact()` |

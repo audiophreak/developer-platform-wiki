@@ -4,9 +4,9 @@ Every entry in this section has the same shape: **symptoms**, **likely cause**, 
 
 | Label | Meaning |
 |---|---|
-| *Repository source* | the behaviour or fix is in the released code, scripts, tests or docs |
+| *Repository source* | the behavior or fix is in the released code, scripts, tests or docs |
 | *Acceptance runs* | observed in the published-pair acceptance evidence (three recorded runs) |
-| *Owner-reported* | encountered during development and reported by the owner; not recorded in the repositories, so the diagnosis is based on the toolchain's documented behaviour |
+| *Owner-reported* | encountered during development and reported by the owner; not recorded in the repositories, so the diagnosis is based on the toolchain's documented behavior |
 
 ## First moves
 
@@ -38,4 +38,5 @@ Then read the exact error text. The platform's messages say what to do; most of 
 | Supabase stack stopped by `db:up`; port conflicts; `.temp` dirty tree | [Database](database.md#supabase-lifecycle-issues) |
 | `exit 3` with conflict markers | [Copier, Git, CI](git-copier-ci.md#copier-upgrade-conflicts) |
 | `has uncommitted changes (modified or untracked files)` | [Copier, Git, CI](git-copier-ci.md#upgrade-refused-dirty-tree) |
+| an agent ignores a rule; agents behave differently; instructions are cut off | [Verifying governance](../ai-workflow/governance-verification.md#troubleshooting) |
 | red CI on a PR | [Copier, Git, CI](git-copier-ci.md#ci-failures) |

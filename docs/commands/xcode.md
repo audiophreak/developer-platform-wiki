@@ -67,4 +67,4 @@ Runs the 58 package tests on macOS: no simulator. The Keychain tests are deliber
 node ios/scripts/e2e.mjs [--rebuild] [--down]     # from anywhere; uses the project's own commands
 ```
 
-Runs `db:init`, `db:up`, `db:migrate`, `build`; starts `next start` on a free loopback port with open sign-up; creates two accounts; runs phase one of `ios/AppTests/EndToEndTests.swift`; restarts the web server **and** the database; runs phase two; checks the server log holds no token. `--rebuild` forces a fresh web build, `--down` stops the database afterwards. Needs Docker, Node 26 and a simulator at once. Prints `END-TO-END SCENARIO PASSED` on success.
+Runs `db:init`, `db:up`, `db:migrate`, `build`; starts `next start` on a free loopback port with open sign-up; creates two accounts; runs phase one of `ios/AppTests/EndToEndTests.swift`; restarts the web server **and** the database; runs phase two; checks the server log holds no token. `--rebuild` forces a fresh web build, `--down` stops the database afterward. Needs Docker, Node 26 and a simulator at once. Prints `END-TO-END SCENARIO PASSED` on success.
