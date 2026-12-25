@@ -80,4 +80,4 @@ The Supabase CLI creates `supabase/.temp` and `supabase/.branches` on first star
 
 ## Raw `copier update`
 
-Possible, but outside every guarantee: always pin `--vcs-ref` from the range your devkit supports, pass `--defaults --skip-answered`, search for `<<<<<<<` afterwards (it exits 0 with conflicts), and never use `--data` to change a sticky option.
+Possible, but outside every guarantee: always pin `--vcs-ref` from the range your devkit supports, pass `--defaults --skip-answered`, search for `<<<<<<<` afterward (it exits 0 with conflicts), and never use `--data` to change a sticky option.

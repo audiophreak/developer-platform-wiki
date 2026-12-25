@@ -1,0 +1,8 @@
+{
+  "skip": [
+    {"path": "docs/evidence/*", "reason": "recorded acceptance evidence, kept byte for byte"}
+  ],
+  "allow": [
+    {"path": "zensical.toml", "text": "\"blue grey\"", "reason": "the name of a color in the documentation theme"}
+  ]
+}

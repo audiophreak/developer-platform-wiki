@@ -64,7 +64,7 @@ uv run copier update --answers-file .copier-answers.ios.yml --vcs-ref v0.1.1 --d
 | `-n, --pretend` | Preview. |
 
 !!! danger "Raw `copier update` bypasses every platform protection"
-    It does not enforce the supported range, does not keep an established database provider or `auth` (a Copier validator cannot see the previous answer), does not refuse a two-layer project without `--answers-file`, does not check the release pair, and **exits 0 even when it leaves conflict markers**. Use `devkit upgrade`; if you must use Copier, pin `--vcs-ref`, pass the right `--answers-file`, and search for `<<<<<<<` afterwards.
+    It does not enforce the supported range, does not keep an established database provider or `auth` (a Copier validator cannot see the previous answer), does not refuse a two-layer project without `--answers-file`, does not check the release pair, and **exits 0 even when it leaves conflict markers**. Use `devkit upgrade`; if you must use Copier, pin `--vcs-ref`, pass the right `--answers-file`, and search for `<<<<<<<` afterward.
 
 ## The answers file
 

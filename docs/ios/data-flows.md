@@ -58,4 +58,4 @@ sequenceDiagram
 2. Add a method to `APIService` that switches over the new generated response cases.
 3. Add state and actions to a model (`@MainActor @Observable`) in `AppCore`, with tests against the stand-in server in `Tests/AppCoreTests/Support.swift`.
 4. Add views in `App/` (the synchronized folder picks them up).
-5. `sh ios/scripts/test.sh`; for behaviour that crosses the network for real, extend `AppTests/EndToEndTests.swift` and run `node ios/scripts/e2e.mjs`.
+5. `sh ios/scripts/test.sh`; for behavior that crosses the network for real, extend `AppTests/EndToEndTests.swift` and run `node ios/scripts/e2e.mjs`.

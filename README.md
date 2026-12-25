@@ -54,7 +54,7 @@ scripts/              check_links.py, check_content.py, check_baseline.py, check
 
 The first commit of this repository preserves the original bootstrap wiki (verified against devkit v0.2.0); the manual was rewritten from the released sources in the next commit. Maintenance rules: `docs/reference/maintenance.md`.
 
-## Privacy, security and licence
+## Privacy, security and license
 
 The manual contains no credentials or personal data; `scripts/check_content.py` enforces this in CI. Examples use placeholders (`my-app`, `OWNER`, `example.com`) and paths relative to a directory such as `~/Developer`. Report security issues privately as described in [SECURITY.md](SECURITY.md).
 

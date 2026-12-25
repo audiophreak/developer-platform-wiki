@@ -36,7 +36,7 @@ The single gate for every web change, for people, agents and CI. It stops at the
 | `lint` | a rule violation | fix the code; never disable the rule to pass |
 | `typecheck` | type error, or stale route types | fix; `next typegen` runs first automatically |
 | `format:check` | unformatted file | `npm run format` |
-| `test` | a behaviour change without a test change, or a broken contract test | fix code or update the test deliberately |
+| `test` | a behavior change without a test change, or a broken contract test | fix code or update the test deliberately |
 | `test` (OpenAPI) | `openapi/openapi.json` stale | `npm run openapi:generate` and commit |
 | `test` (migrations) | a committed migration edited, or a new one not locked | restore it, or `npm run db:lock` |
 | `build` | server-only module imported by a client component; build-time network for fonts | fix the import boundary; ensure network |

@@ -30,8 +30,9 @@ At the closeout the three repositories were private; at the workspace release al
 | Native iOS | `template/ios/**` Swift sources, tests, xcconfigs, plists, scripts, `AGENTS.md`, `README.md`; `CHANGELOG.md`; `docs/dependencies.md` |
 | Testing and CI | the three `.github/workflows/ci.yml`, generated `ci.yml.jinja`, `docs/ci-evidence.md` (platform, web), `pytest --collect-only` at the tags, acceptance evidence |
 | Upgrade and Recovery | `upgrade.py`, `layers.py`, `generate.py`, template `docs/upgrading.md` |
-| Troubleshooting | source as labelled per entry; acceptance evidence runs 1–3; owner-reported items marked as such |
+| Troubleshooting | source as labeled per entry; acceptance evidence runs 1–3; owner-reported items marked as such |
 | AI workflow | the five `AGENTS.md`/`CLAUDE.md` files, `docs/NEXT_SESSION.md`, `docs/milestone-release-hardening.md` |
+| Governance guidance (instruction hierarchy, adoption, verification, walkthroughs, American English, artifact lifecycle) | developer-platform `docs/agent-instructions.md`, `docs/workspace-standard.md`, `docs/interactive-walkthroughs.md` are the counterparts; this is current practice, not a feature of a release, and each page says what the released templates do and do not carry |
 | Releases | tags and tag dates, the three `CHANGELOG.md` files, acceptance evidence |
 
 ## Live verification performed
@@ -52,7 +53,7 @@ Not re-run for this manual (taken from the 151-gate acceptance evidence instead)
 
 ## Known discrepancies in the source repositories
 
-The manual documents the **code's** behaviour. At the current baseline (devkit v0.9.0, web v0.7.2, native v0.1.2) **no known discrepancy between the repositories' documentation and their code remains open.** Earlier ones and the releases that fixed them:
+The manual documents the **code's** behavior. At the current baseline (devkit v0.9.0, web v0.7.2, native v0.1.2) **no known discrepancy between the repositories' documentation and their code remains open.** Earlier ones and the releases that fixed them:
 
 ### Resolved in developer-platform v0.8.1 and web-core-template v0.7.1
 
@@ -104,7 +105,7 @@ Closeout baseline: devkit **v0.8.1**, web **v0.7.1**, native **v0.1.1**.
 
 ## Facts that could not be documented conclusively
 
-- **Owner-reported troubleshooting items** (Homebrew architecture, Intel vs ARM, Node path, `-runFirstLaunch`, `DTServiceHubClient failed to bless service hub`, SpringBoard/PosterBoard): these are not recorded in any repository or in the acceptance evidence. Their entries give the toolchain's documented behaviour and safe recoveries, and are labelled *owner-reported*.
+- **Owner-reported troubleshooting items** (Homebrew architecture, Intel vs ARM, Node path, `-runFirstLaunch`, `DTServiceHubClient failed to bless service hub`, SpringBoard/PosterBoard): these are not recorded in any repository or in the acceptance evidence. Their entries give the toolchain's documented behavior and safe recoveries, and are labeled *owner-reported*.
 - **The exact Xcode version used by each acceptance run** is not recorded in the evidence TSVs; the acceptance workstation currently has Xcode 27.2, and the native template's CI uses the newest Xcode 26 on `macos-26`.
 - **devkit 0.1.0** has no tag in the current repository (it predates the split); its contents are known only from `CHANGELOG.md`.
 - **Hosted-test counting**: the acceptance run reports 11 hosted tests passing; in a normal `test.sh app` run, 3 of them (the end-to-end phases and marker) are disabled by `E2E_PHASE` and are counted by Swift Testing's summary.

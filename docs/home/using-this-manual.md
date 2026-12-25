@@ -30,7 +30,7 @@ Callouts are used sparingly:
     An action that can lose data or published state. Read the whole callout before acting.
 
 !!! warning "Warning"
-    A common way to get stuck, or behaviour that surprises people.
+    A common way to get stuck, or behavior that surprises people.
 
 !!! note "Note"
     Background or a precise detail worth knowing.
@@ -42,7 +42,7 @@ Callouts are used sparingly:
 
 The released source is authoritative. When this manual and a repository disagree, the repository at its release tag wins, and the disagreement belongs in the [source verification map](../reference/source-map.md) and should be fixed here. The manual records a few places where the repositories' own documentation is out of date relative to their code; those are listed there too.
 
-The manual describes **only released behaviour** at the baseline tags. Nothing on an unmerged branch is documented as available.
+The manual describes **only released behavior** at the baseline tags. Nothing on an unmerged branch is documented as available.
 
 ## Browsing it
 

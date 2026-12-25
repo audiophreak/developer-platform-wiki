@@ -19,6 +19,8 @@ SCANNED = [ROOT / "docs", ROOT / "scripts", ROOT / "README.md", ROOT / "zensical
 # documents as history. Every full 40-hex SHA in the manual must be one of those, or an allowed action pin.
 import tomllib
 
+import american_english
+
 _BASELINE = tomllib.loads((ROOT / "baseline.toml").read_text())
 EXPECTED_SHAS = {entry["repository"]: entry["commit"] for entry in _BASELINE["current"].values()}
 ALLOWED_SHAS = {sha for entry in [*_BASELINE["current"].values(), *_BASELINE["history"], *_BASELINE.get("provenance", [])]
@@ -74,12 +76,15 @@ def main() -> int:
                     if repo in line and sha in EXPECTED_SHAS.values() and sha != expected and line.count("|") < 3:
                         errors.append(f"{rel}:{number}: {repo} paired with another release's SHA")
 
+    british, stale = american_english.check(ROOT)  # the rule: docs/ai-workflow/american-english.md
+    errors += [str(finding) for finding in british] + [f"stale exception: {text}" for text in stale]
+
     if errors:
         print("Content check FAILED:")
         print("\n".join(f"- {e}" for e in errors))
         return 1
     print(f"OK: {len(files())} files scanned; no secrets, credentials, personal data or machine paths; "
-          "baseline SHAs consistent.")
+          "baseline SHAs consistent; American English.")
     return 0
 
 

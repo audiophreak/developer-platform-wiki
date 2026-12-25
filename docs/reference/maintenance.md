@@ -13,6 +13,7 @@ developer-platform-wiki/
 ├── scripts/check_content.py # no secrets, credentials, personal data, machine paths or unfilled placeholders; SHAs from baseline.toml
 ├── scripts/check_baseline.py # every high-authority "current baseline" location agrees with baseline.toml
 ├── scripts/check_commands.py # every devkit command in code exists in devkit 0.9.x with valid options
+├── scripts/american_english.py # no British spelling; exceptions with reasons in .american-english.json
 ├── scripts/check_mermaid.mjs # every diagram renders in headless Chrome (expected counts from the Markdown)
 └── .github/workflows/docs.yml   # strict build + every check above on push and PR; no deployment
 ```
@@ -27,6 +28,7 @@ uv run python scripts/check_links.py
 uv run python scripts/check_content.py
 uv run python scripts/check_baseline.py
 uv run python scripts/check_commands.py
+uv run python scripts/american_english.py
 # Mermaid: serve site/ on 127.0.0.1:8765, start Chrome with --headless=new --remote-debugging-port=9333, then
 node scripts/check_mermaid.mjs http://127.0.0.1:8765 9333
 ```
@@ -37,8 +39,9 @@ To browse a built copy without the dev server: `python3 -m http.server 8000 --bi
 
 ## Writing rules
 
-- **The released source is authoritative.** Verify every behavioural statement against a tag; prefer quoting real command output.
-- **Only released behaviour.** Nothing from an unmerged branch.
+- **The released source is authoritative.** Verify every behavioral statement against a tag; prefer quoting real command output.
+- **Only released behavior.** Nothing from an unmerged branch. How people and agents organize instructions, artifacts and reviews is guidance, not product behavior: it may be documented when it applies today, under a "Governance guidance" note that says what the released templates do and do not carry.
+- **American English** in everything, including diagrams ([the rule](../ai-workflow/american-english.md)). Evidence, quotations and command output stay exact.
 - **Label uncertainty.** Troubleshooting entries carry an *Evidence* line; unverifiable facts go to the [source map](source-map.md).
 - **No secrets, identities or machine paths.** Use `~/Developer/...`, placeholders like `<your home>`, `me@example.test`. `scripts/check_content.py` enforces it.
 - **Mermaid:** quote labels containing `--`, `;`, `<` or brackets (`node["a --flag"]`); one idea per diagram; check rendering in the browser.

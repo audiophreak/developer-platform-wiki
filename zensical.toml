@@ -15,6 +15,7 @@ nav = [
     { "Prerequisites" = "getting-started/prerequisites.md" },
     { "Repositories and setup" = "getting-started/setup.md" },
     { "Project workspaces and artifacts" = "getting-started/project-workspace.md" },
+    { "Artifact lifecycle and storage" = "getting-started/artifact-lifecycle.md" },
     { "Workspace governance and workflow" = "getting-started/workspace-governance.md" },
     { "Your first web project" = "getting-started/first-web-project.md" },
     { "A full-stack project" = "getting-started/full-stack-project.md" },
@@ -89,8 +90,12 @@ nav = [
   ] },
   { "AI Workflow" = [
     { "The workflow" = "ai-workflow/index.md" },
-    { "AGENTS.md, CLAUDE.md and trust boundaries" = "ai-workflow/instructions.md" },
     { "Instruction hierarchy" = "ai-workflow/instruction-hierarchy.md" },
+    { "AGENTS.md, CLAUDE.md and trust boundaries" = "ai-workflow/instructions.md" },
+    { "Adopting governance in a repository" = "ai-workflow/adopting-governance.md" },
+    { "Verifying governance" = "ai-workflow/governance-verification.md" },
+    { "Interactive owner walkthroughs" = "ai-workflow/interactive-walkthroughs.md" },
+    { "American English" = "ai-workflow/american-english.md" },
     { "Sessions, prompts and review" = "ai-workflow/sessions.md" },
   ] },
   { "Releases" = [

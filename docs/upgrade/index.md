@@ -41,4 +41,5 @@ flowchart TD
 |---|---|
 | [Upgrading the web layer](web.md) | `devkit upgrade`, enabling features, sticky options, Copier merges, preserving edits |
 | [Two-layer projects](layers.md) | `--layer`, `devkit status`, `native add`, pair compatibility, raw Copier hazards |
+| [Adopting governance in a repository](../ai-workflow/adopting-governance.md) | how instruction, workspace and review rules reach new, generated and other repositories |
 | [Recovery procedures](recovery.md) | clean-tree requirements, `.devkit-partial`, interrupted operations, conflicts, rollback |

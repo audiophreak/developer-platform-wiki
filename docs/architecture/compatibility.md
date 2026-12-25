@@ -23,7 +23,7 @@ An older devkit keeps working with the releases it knew and **never selects** a 
 | `auth` | 0.6.0 |
 | `native_client` | 0.7.0 |
 
-This check exists because **Copier silently ignores an answer for a question that does not exist**: without it, `--template-ref v0.1.0 --set zod=true` would produce a project quietly without Zod. After generation, `devkit` also checks every requested option was recorded (a second line of defence against a wrong registry).
+This check exists because **Copier silently ignores an answer for a question that does not exist**: without it, `--template-ref v0.1.0 --set zod=true` would produce a project quietly without Zod. After generation, `devkit` also checks every requested option was recorded (a second line of defense against a wrong registry).
 
 ## Versioning rules
 
